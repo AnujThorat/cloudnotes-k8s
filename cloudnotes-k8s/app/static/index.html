@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudNotes | Your notes, anywhere</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="mark">C</span><div><b>CloudNotes</b><small>YOUR THOUGHTS, IN THE CLOUD</small></div></div>
+      <span class="status"><i></i> API connected</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">A CLOUD-NATIVE NOTES APP</p>
+      <h1>Your ideas deserve<br><em>a place to live.</em></h1>
+      <p class="sub">Capture a thought. Keep it close. Access it from anywhere.</p>
+    </section>
+    <section class="composer">
+      <form id="note-form">
+        <input id="title" maxlength="120" placeholder="Give your note a title..." required>
+        <textarea id="content" maxlength="5000" placeholder="What's on your mind?"></textarea>
+        <div class="form-foot"><span>Saved to your CloudNotes database</span><button type="submit">Add note <b>＋</b></button></div>
+      </form>
+    </section>
+    <section class="notes-head"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Recent notes <span id="count">0</span></h2></div><button id="refresh" class="refresh">↻ Refresh</button></section>
+    <section id="notes" class="notes"><p class="empty">Loading your notes...</p></section>
+    <footer>Built with FastAPI · PostgreSQL · Docker · Kubernetes</footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
