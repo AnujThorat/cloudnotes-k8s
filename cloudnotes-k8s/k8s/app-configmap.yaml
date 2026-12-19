@@ -7,3 +7,5 @@ data:
   DB_HOST: postgres
   DB_PORT: "5432"
   DB_NAME: cloudnotes
+  COOKIE_SECURE: "false"
+  SESSION_EXPIRE_HOURS: "168"

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | CloudNotes</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <header class="auth-header">
+      <a class="brand" href="/login">
+        <span class="mark">C</span>
+        <div>
+          <b>CloudNotes</b>
+          <small>YOUR THOUGHTS, IN THE CLOUD</small>
+        </div>
+      </a>
+      <a class="auth-nav-link" href="/register">Create account</a>
+    </header>
+
+    <section class="auth-layout">
+      <div class="auth-copy">
+        <p class="eyebrow">PRIVATE WORKSPACE</p>
+        <h1>Sign in to your<br><em>personal notes.</em></h1>
+        <p class="sub">Every account gets its own isolated workspace backed by authenticated sessions. Only you can view, create, edit, or delete your notes.</p>
+        <ul class="auth-points">
+          <li><span>✓</span> Private notes scoped strictly to your account</li>
+          <li><span>✓</span> Salted scrypt password hashing</li>
+          <li><span>✓</span> HttpOnly server-side session authentication</li>
+        </ul>
+      </div>
+
+      <section class="auth-card" aria-labelledby="login-heading">
+        <div class="auth-card-head">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2 id="login-heading">Sign in</h2>
+          <p class="auth-card-sub">Enter your email and password to continue.</p>
+        </div>
+
+        <div id="auth-alert" class="alert" role="alert" hidden></div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              maxlength="255"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                maxlength="128"
+                required
+              >
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="password"
+                aria-label="Show password"
+              >Show</button>
+            </div>
+          </div>
+
+          <div class="auth-row">
+            <label class="checkbox-label">
+              <input id="remember-me" name="remember_me" type="checkbox">
+              <span>Keep me signed in</span>
+            </label>
+          </div>
+
+          <button id="submit-btn" class="auth-submit" type="submit">Sign in</button>
+        </form>
+
+        <p class="auth-switch">
+          New to CloudNotes? <a href="/register">Create an account</a>
+        </p>
+      </section>
+    </section>
+
+    <footer>Built with FastAPI · PostgreSQL · Docker · Kubernetes</footer>
+  </main>
+  <script src="/static/auth.js"></script>
+</body>
+</html>

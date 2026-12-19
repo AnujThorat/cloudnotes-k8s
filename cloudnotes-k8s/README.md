@@ -3,13 +3,15 @@
 A learning portfolio project: FastAPI + PostgreSQL + Docker + Kubernetes (kind) on an Ubuntu EC2 instance.
 
 ## Features
+- User registration and sign-in pages (`/register`, `/login`) with salted `scrypt` password hashing and PostgreSQL-backed `HttpOnly` sessions
+- Strict per-user note isolation (users can only view, create, edit, and delete their own notes)
 - Create, list and delete notes from a responsive browser UI
 - REST API with FastAPI (`/docs`)
 - PostgreSQL persistence using a Kubernetes PersistentVolumeClaim
 - Kubernetes Deployment, ClusterIP and NodePort Services, ConfigMap, Secret, probes and resource requests/limits
-- Two application replicas
+- Two application replicas (sharing PostgreSQL sessions seamlessly)
 
-> Learning/demo deployment, not a hardened production system. Do not store sensitive personal information. For real production, use managed PostgreSQL, TLS, external secret management, migrations, authentication, backups, monitoring and a managed Kubernetes service.
+> Learning/demo deployment, not a hardened production system. Do not store sensitive personal information. Set `COOKIE_SECURE: "true"` in `k8s/app-configmap.yaml` when serving behind HTTPS/TLS. For real production, use managed PostgreSQL, TLS, external secret management, migrations, backups, monitoring and a managed Kubernetes service.
 
 ## 1. Launch an EC2 instance
 Use Ubuntu Server 24.04 LTS, x86_64, at least 4 GiB RAM recommended (8 GiB is more comfortable) and 20 GiB or more disk. kind runs Kubernetes nodes as Docker containers, so the instance needs enough RAM/disk.

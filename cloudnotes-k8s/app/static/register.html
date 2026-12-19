@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | CloudNotes</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <header class="auth-header">
+      <a class="brand" href="/login">
+        <span class="mark">C</span>
+        <div>
+          <b>CloudNotes</b>
+          <small>YOUR THOUGHTS, IN THE CLOUD</small>
+        </div>
+      </a>
+      <a class="auth-nav-link" href="/login">Sign in</a>
+    </header>
+
+    <section class="auth-layout">
+      <div class="auth-copy">
+        <p class="eyebrow">GET STARTED</p>
+        <h1>Create your<br><em>private space.</em></h1>
+        <p class="sub">Register an account in seconds. Your notes are strictly tied to your user identity and stay hidden from everyone else.</p>
+        <ul class="auth-points">
+          <li><span>✓</span> Unique email verification per account</li>
+          <li><span>✓</span> Strong password format requirements</li>
+          <li><span>✓</span> Instant access to your personal workspace</li>
+        </ul>
+      </div>
+
+      <section class="auth-card" aria-labelledby="register-heading">
+        <div class="auth-card-head">
+          <p class="eyebrow">NEW ACCOUNT</p>
+          <h2 id="register-heading">Register</h2>
+          <p class="auth-card-sub">Fill in your details to create a CloudNotes account.</p>
+        </div>
+
+        <div id="auth-alert" class="alert" role="alert" hidden></div>
+
+        <form id="register-form" class="auth-form" novalidate>
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input
+              id="full-name"
+              name="full_name"
+              type="text"
+              autocomplete="name"
+              placeholder="Aarav Sharma"
+              minlength="2"
+              maxlength="80"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              maxlength="255"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Create a strong password"
+                minlength="8"
+                maxlength="128"
+                required
+              >
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="password"
+                aria-label="Show password"
+              >Show</button>
+            </div>
+            <ul class="pw-rules" id="pw-rules" aria-live="polite">
+              <li data-rule="length">At least 8 characters</li>
+              <li data-rule="upper">One uppercase letter (A–Z)</li>
+              <li data-rule="lower">One lowercase letter (a–z)</li>
+              <li data-rule="number">One number (0–9)</li>
+            </ul>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">Confirm password</label>
+            <div class="password-wrap">
+              <input
+                id="confirm-password"
+                name="confirm_password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Re-enter your password"
+                minlength="8"
+                maxlength="128"
+                required
+              >
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="confirm-password"
+                aria-label="Show confirm password"
+              >Show</button>
+            </div>
+            <p id="match-hint" class="field-hint" hidden></p>
+          </div>
+
+          <button id="submit-btn" class="auth-submit" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account? <a href="/login">Sign in</a>
+        </p>
+      </section>
+    </section>
+
+    <footer>Built with FastAPI · PostgreSQL · Docker · Kubernetes</footer>
+  </main>
+  <script src="/static/auth.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: cloudnotes
-          image: cloudnotes:1.0
+          image: cloudnotes:1.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
@@ -35,6 +35,16 @@ spec:
                 configMapKeyRef:
                   name: cloudnotes-config
                   key: DB_NAME
+            - name: COOKIE_SECURE
+              valueFrom:
+                configMapKeyRef:
+                  name: cloudnotes-config
+                  key: COOKIE_SECURE
+            - name: SESSION_EXPIRE_HOURS
+              valueFrom:
+                configMapKeyRef:
+                  name: cloudnotes-config
+                  key: SESSION_EXPIRE_HOURS
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
